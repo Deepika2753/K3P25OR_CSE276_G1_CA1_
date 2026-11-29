@@ -8,7 +8,7 @@
 
 **Streamlit App:** [Open FloodGuard NW India](https://floodguard-nw-india.streamlit.app/)
 
-**GitHub Repository:** [View Source Code](https://github.com/Deepika2753/K3P25OR_CSE276_G1_CA1)
+**GitHub Repository / Source Code:** [View Source Code](https://github.com/Deepika2753/K3P25OR_CSE276_G1_CA1_)
 
 ## Official problem statement
 “Warnings are issued for rainfall but not for where water will actually stand, so cities evacuate the wrong streets or none at all.”
