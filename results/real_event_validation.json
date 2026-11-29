@@ -1,0 +1,33 @@
+{
+  "status": "CASE STUDY ONLY - not a dense labelled validation set",
+  "nrsc_12jul2023": {
+    "event_time_IST": "2023-07-12 18:00",
+    "event_time_UTC": "2023-07-12 12:30:00",
+    "rain_sum_3h_mm": 5.6,
+    "rain_sum_6h_mm": 5.8999999999999995,
+    "rain_sum_12h_mm": 6.3999999999999995,
+    "rain_sum_24h_mm": 6.3999999999999995,
+    "rain_sum_48h_mm": 10.1,
+    "rain_sum_72h_mm": 44.099999999999994,
+    "nearest_weather_hour_UTC": "2023-07-12 13:00:00",
+    "nearest_hour_rain_mm": 0.8,
+    "source": "NRSC/ISRO Sentinel-1A flood inundation / standing water map, South West Delhi",
+    "map_id": "2023/FL/DL/02-VAP/12-Jul-2023"
+  },
+  "nrsc_13jul2023": {
+    "event_time_IST": "2023-07-13 06:00",
+    "event_time_UTC": "2023-07-13 00:30:00",
+    "rain_sum_3h_mm": 1.2,
+    "rain_sum_6h_mm": 1.2,
+    "rain_sum_12h_mm": 4.4,
+    "rain_sum_24h_mm": 10.8,
+    "rain_sum_48h_mm": 10.899999999999999,
+    "rain_sum_72h_mm": 35.3,
+    "nearest_weather_hour_UTC": "2023-07-13 01:00:00",
+    "nearest_hour_rain_mm": 0.0,
+    "source": "NRSC/ISRO RISAT1A-MRS-SAR flood inundation map, parts of Delhi",
+    "map_id": "2023/FL/DL/04/13072023"
+  },
+  "quantitative_precision_recall_iou": "Not claimed from two raster map products without georeferenced vector polygons / dense negatives",
+  "objective2": "PARTIAL"
+}

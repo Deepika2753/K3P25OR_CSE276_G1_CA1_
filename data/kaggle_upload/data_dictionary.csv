@@ -1,0 +1,30 @@
+column,description,dtype
+timestamp,"Hour (local, naive), monsoon 15 Jun-30 Sep, 2019-2022 (synthetic calendar)",str
+station,"Virtual rainfall station id (5 stations: S_Central,S_East,S_North,S_West,S_South)",str
+rain_mm,Synthetic rainfall in the hour ending at timestamp (mm),float64
+rain_lag1,"rain_mm one hour earlier, same station",float64
+rain_lag2,two hours earlier,float64
+rain_lag3,three hours earlier,float64
+rain_lag6,six hours earlier,float64
+rain_sum3h,Rainfall sum over last 3 h incl. current (mm),float64
+rain_sum6h,last 6 h,float64
+rain_sum12h,last 12 h,float64
+rain_sum24h,last 24 h,float64
+rain_max6h,Max hourly rain over last 6 h (mm),float64
+api,"Antecedent precipitation index, exponential decay 0.97/h of past rain (mm)",float64
+hour,Hour of day 0-23,int64
+doy,Day of year,int64
+target_rain_next1h,TARGET (rain forecasting): rain_mm at next hour. Never use as input.,float64
+zone,Demonstration-zone label (a real Delhi locality name used only as a label; not an official administrative zone),str
+lat,Approximate illustrative latitude,float64
+lon,Approximate illustrative longitude,float64
+elevation_m,INVENTED zone elevation (m),int64
+drainage_mm_h,INVENTED drainage capacity (mm/h),int64
+impervious,INVENTED impervious fraction 0-1,float64
+low_lying,INVENTED low-lying flag 0/1,int64
+zone_id,Integer zone id 0-11,int64
+depth_cm,"Synthetic latent inundation depth at timestamp (cm), produced by a rule + noise (see generate_data.py)",float64
+flood_now,1 if depth_cm >= 5 at timestamp (synthetic),int64
+flood_next1h,TARGET (classification): flood_now at the next hour in the same zone,int64
+year,Calendar year,int64
+data_origin,Always 'SYNTHETIC EDUCATIONAL DATA',str

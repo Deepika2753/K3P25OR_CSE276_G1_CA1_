@@ -1,0 +1,431 @@
+{
+  "data_note": "Hybrid evaluation: REAL Open-Meteo rainfall/weather with synthetic educational inundation labels.",
+  "seed": 42,
+  "validation": {
+    "rain_rows": 73200,
+    "flood_rows": 175596,
+    "rain_nan": 0,
+    "rain_negative": 0,
+    "rain_dupe_station_ts": 0,
+    "flood_dupe_zone_ts": 0,
+    "sorted_per_station": true,
+    "flood_nan_cols": []
+  },
+  "eda": {
+    "flood_rate_overall": 0.0012300963575480079,
+    "flood_hours_by_year": {
+      "2021": 53,
+      "2022": 2,
+      "2023": 8,
+      "2024": 153,
+      "2025": 0
+    },
+    "flood_hours_by_zone": {
+      "Connaught Place": 12,
+      "Dwarka Sec-21": 9,
+      "ITO": 16,
+      "Lajpat Nagar": 13,
+      "Laxmi Nagar": 26,
+      "Mayur Vihar": 16,
+      "Minto Bridge": 22,
+      "Najafgarh": 28,
+      "Okhla": 26,
+      "Pitampura": 11,
+      "Rohini": 11,
+      "Yamuna Bazar": 26
+    }
+  },
+  "rain_forecast": {
+    "persistence": {
+      "val": {
+        "MAE": 0.3109972677595628,
+        "RMSE": 1.1667232617030086
+      },
+      "test": {
+        "MAE": 0.3383879781420765,
+        "RMSE": 1.2498032632063782
+      }
+    },
+    "model": "HistGradientBoostingRegressor",
+    "selected_params(lr,max_depth) by val MAE": [
+      0.05,
+      6
+    ],
+    "val": {
+      "MAE": 0.29878832360158636,
+      "RMSE": 0.9406323320996337,
+      "MAE_wet_hours_only": 1.0094342456795722,
+      "RMSE_wet_hours_only": 1.9447828906811968
+    },
+    "test": {
+      "MAE": 0.37567515353966646,
+      "RMSE": 1.1649212057764935,
+      "MAE_wet_hours_only": 1.0270082280174155,
+      "RMSE_wet_hours_only": 2.146672283757922
+    }
+  },
+  "split": {
+    "train_rows": 70200,
+    "val_rows": 35136,
+    "test_rows": 35136,
+    "train_pos": 55,
+    "val_pos": 8,
+    "test_pos": 153,
+    "train_years": [
+      2021,
+      2022
+    ],
+    "val_years": [
+      2023
+    ],
+    "test_years": [
+      2024
+    ]
+  },
+  "heavy_rain_threshold": {
+    "rule": "alarm if 3-hour accumulated rainfall >= threshold",
+    "selected_mm_3h": 15.100000000000001,
+    "selection": "max F1 on VALIDATION set over candidate quantiles of TRAIN 3h rainfall",
+    "documented_reference": "IMD classes 'heavy rain' as 64.5-115.5 mm in 24 h (reference only; hourly threshold above is data-selected)"
+  },
+  "baseline_threshold_alarm": {
+    "val": {
+      "threshold": 15.100000000000001,
+      "accuracy": 0.9972677595628415,
+      "precision": 0.041666666666666664,
+      "recall": 0.5,
+      "f1": 0.07692307692307693,
+      "roc_auc": 0.9949897517649737,
+      "pr_auc": 0.031481481481481485,
+      "confusion_matrix": [
+        [
+          35036,
+          92
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    "test": {
+      "threshold": 15.100000000000001,
+      "accuracy": 0.9934824681238615,
+      "precision": 0.3978494623655914,
+      "recall": 0.9673202614379085,
+      "f1": 0.5638095238095238,
+      "roc_auc": 0.9952489528527302,
+      "pr_auc": 0.7905517207408709,
+      "confusion_matrix": [
+        [
+          34759,
+          224
+        ],
+        [
+          5,
+          148
+        ]
+      ]
+    }
+  },
+  "baseline_imd24h_reference": {
+    "threshold": 64.5,
+    "accuracy": 0.9734460382513661,
+    "precision": 0.07236842105263158,
+    "recall": 0.43137254901960786,
+    "f1": 0.12394366197183099,
+    "roc_auc": 0.9613490137786813,
+    "pr_auc": 0.08994914259072463,
+    "confusion_matrix": [
+      [
+        34137,
+        846
+      ],
+      [
+        87,
+        66
+      ]
+    ]
+  },
+  "classifiers": {
+    "logreg": {
+      "val": {
+        "threshold": 0.5218729702722216,
+        "accuracy": 0.9981785063752276,
+        "precision": 0.04838709677419355,
+        "recall": 0.375,
+        "f1": 0.08571428571428572,
+        "roc_auc": 0.9927799760874516,
+        "pr_auc": 0.06831224328368521,
+        "confusion_matrix": [
+          [
+            35069,
+            59
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      },
+      "test": {
+        "threshold": 0.5218729702722216,
+        "accuracy": 0.9956739526411658,
+        "precision": 0.5021645021645021,
+        "recall": 0.7581699346405228,
+        "f1": 0.6041666666666666,
+        "roc_auc": 0.9607263957713168,
+        "pr_auc": 0.7396197792954019,
+        "confusion_matrix": [
+          [
+            34868,
+            115
+          ],
+          [
+            37,
+            116
+          ]
+        ]
+      }
+    },
+    "random_forest": {
+      "val": {
+        "threshold": 0.0533004186505839,
+        "accuracy": 0.9980646630236795,
+        "precision": 0.016129032258064516,
+        "recall": 0.125,
+        "f1": 0.02857142857142857,
+        "roc_auc": 0.6834576406285584,
+        "pr_auc": 0.0068632985916322106,
+        "confusion_matrix": [
+          [
+            35067,
+            61
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      },
+      "test": {
+        "threshold": 0.0533004186505839,
+        "accuracy": 0.9938524590163934,
+        "precision": 0.4092219020172911,
+        "recall": 0.9281045751633987,
+        "f1": 0.568,
+        "roc_auc": 0.9812948362033549,
+        "pr_auc": 0.4894411198323978,
+        "confusion_matrix": [
+          [
+            34778,
+            205
+          ],
+          [
+            11,
+            142
+          ]
+        ]
+      }
+    }
+  },
+  "classifier_decision_threshold_selection": "probability threshold maximising F1 on VALIDATION",
+  "fp_fn_analysis": {
+    "counts": {
+      "TN": 34778,
+      "FP": 205,
+      "TP": 142,
+      "FN": 11
+    },
+    "FN_mean_current_depth_cm": 46.52727272727273,
+    "FN_share_with_zero_current_rain": 0.0,
+    "FN_mean_rain_sum3h": 24.75454545454545,
+    "TP_mean_rain_sum3h": 41.04295774647887,
+    "FP_mean_rain_sum3h": 18.769756097560975,
+    "note": "See results/fp_fn_outcome_profile.csv and fp_fn_by_zone.csv"
+  },
+  "feature_importance_top5": [
+    {
+      "feature": "rain_sum3h",
+      "rf_impurity_importance": 0.2233
+    },
+    {
+      "feature": "rain_sum6h",
+      "rf_impurity_importance": 0.1993
+    },
+    {
+      "feature": "rain_max6h",
+      "rf_impurity_importance": 0.1481
+    },
+    {
+      "feature": "rain_lag1",
+      "rf_impurity_importance": 0.1157
+    },
+    {
+      "feature": "rain_mm",
+      "rf_impurity_importance": 0.1117
+    }
+  ],
+  "alert_levels": {
+    "rule": "LOW p<0.5*t ; MODERATE 0.5t<=p<t ; HIGH t<=p<t+(1-t)/2 ; SEVERE above; t = validation-selected RF threshold",
+    "t": 0.0533004186505839,
+    "test_distribution": {
+      "LOW": 34701,
+      "HIGH": 229,
+      "SEVERE": 118,
+      "MODERATE": 88
+    },
+    "test_flood_rate_by_level": {
+      "HIGH": 0.3188,
+      "LOW": 0.0002,
+      "MODERATE": 0.0341,
+      "SEVERE": 0.5847
+    }
+  },
+  "zone_iou": {
+    "threshold_baseline": {
+      "mean_hourly_IoU_over_hours_with_any_flood_or_alert": 0.38541666666666663,
+      "pooled_IoU": 0.3925729442970822,
+      "n_hours_in_mean": 32,
+      "per_zone_IoU": {
+        "0": 0.5,
+        "1": 0.3548387096774194,
+        "2": 0.25806451612903225,
+        "3": 0.5625,
+        "4": 0.5625,
+        "5": 0.3548387096774194,
+        "6": 0.25806451612903225,
+        "7": 0.25806451612903225,
+        "8": 0.5625,
+        "9": 0.1935483870967742,
+        "10": 0.2903225806451613,
+        "11": 0.53125
+      }
+    },
+    "logreg": {
+      "mean_hourly_IoU_over_hours_with_any_flood_or_alert": 0.32685185185185184,
+      "pooled_IoU": 0.43283582089552236,
+      "n_hours_in_mean": 30,
+      "per_zone_IoU": {
+        "0": 0.48,
+        "1": 0.42857142857142855,
+        "2": 0.5,
+        "3": 0.4444444444444444,
+        "4": 0.4444444444444444,
+        "5": 0.42857142857142855,
+        "6": 0.42105263157894735,
+        "7": 0.4444444444444444,
+        "8": 0.4,
+        "9": 0.3333333333333333,
+        "10": 0.4,
+        "11": 0.46153846153846156
+      }
+    },
+    "random_forest": {
+      "mean_hourly_IoU_over_hours_with_any_flood_or_alert": 0.35238095238095235,
+      "pooled_IoU": 0.39664804469273746,
+      "n_hours_in_mean": 35,
+      "per_zone_IoU": {
+        "0": 0.4838709677419355,
+        "1": 0.39285714285714285,
+        "2": 0.27586206896551724,
+        "3": 0.4857142857142857,
+        "4": 0.48484848484848486,
+        "5": 0.39285714285714285,
+        "6": 0.3076923076923077,
+        "7": 0.3076923076923077,
+        "8": 0.5,
+        "9": 0.23076923076923078,
+        "10": 0.32142857142857145,
+        "11": 0.47058823529411764
+      }
+    },
+    "zone_names": {
+      "0": "Minto Bridge",
+      "1": "ITO",
+      "2": "Connaught Place",
+      "3": "Yamuna Bazar",
+      "4": "Laxmi Nagar",
+      "5": "Mayur Vihar",
+      "6": "Rohini",
+      "7": "Pitampura",
+      "8": "Najafgarh",
+      "9": "Dwarka Sec-21",
+      "10": "Lajpat Nagar",
+      "11": "Okhla"
+    }
+  },
+  "lead_time": {
+    "definition": "Event = merged run of derived/synthetic inundation (depth>=5cm; gaps<=2h merged). Alert at hour s predicts state at s+1. Lead time = event onset - earliest alert hour in the 6h before onset.",
+    "threshold_baseline": {
+      "n_events": 36,
+      "events_detected": 31,
+      "event_recall": 0.8611111111111112,
+      "alert_hour_precision_event_aware": 0.5645161290322581,
+      "n_alert_hours": 372,
+      "lead_time_h_mean": 1.2580645161290323,
+      "lead_time_h_median": 1.0,
+      "lead_time_h_min": 1.0,
+      "lead_time_h_max": 2.0
+    },
+    "logreg": {
+      "n_events": 36,
+      "events_detected": 16,
+      "event_recall": 0.4444444444444444,
+      "alert_hour_precision_event_aware": 0.5194805194805194,
+      "n_alert_hours": 231,
+      "lead_time_h_mean": 1.0625,
+      "lead_time_h_median": 1.0,
+      "lead_time_h_min": 1.0,
+      "lead_time_h_max": 2.0
+    },
+    "random_forest": {
+      "n_events": 36,
+      "events_detected": 30,
+      "event_recall": 0.8333333333333334,
+      "alert_hour_precision_event_aware": 0.553314121037464,
+      "n_alert_hours": 347,
+      "lead_time_h_mean": 1.1666666666666667,
+      "lead_time_h_median": 1.0,
+      "lead_time_h_min": 1.0,
+      "lead_time_h_max": 2.0
+    }
+  },
+  "peak_snapshot": {
+    "timestamp": "2024-09-12 05:00:00",
+    "origin": "MODEL PREDICTIONS using REAL Open-Meteo rainfall + synthetic/derived inundation labels (test period)"
+  },
+  "real_event_validation": {
+    "status": "CASE STUDY ONLY - not a dense labelled validation set",
+    "nrsc_12jul2023": {
+      "event_time_IST": "2023-07-12 18:00",
+      "event_time_UTC": "2023-07-12 12:30:00",
+      "rain_sum_3h_mm": 5.6,
+      "rain_sum_6h_mm": 5.8999999999999995,
+      "rain_sum_12h_mm": 6.3999999999999995,
+      "rain_sum_24h_mm": 6.3999999999999995,
+      "rain_sum_48h_mm": 10.1,
+      "rain_sum_72h_mm": 44.099999999999994,
+      "nearest_weather_hour_UTC": "2023-07-12 13:00:00",
+      "nearest_hour_rain_mm": 0.8,
+      "source": "NRSC/ISRO Sentinel-1A flood inundation / standing water map, South West Delhi",
+      "map_id": "2023/FL/DL/02-VAP/12-Jul-2023"
+    },
+    "nrsc_13jul2023": {
+      "event_time_IST": "2023-07-13 06:00",
+      "event_time_UTC": "2023-07-13 00:30:00",
+      "rain_sum_3h_mm": 1.2,
+      "rain_sum_6h_mm": 1.2,
+      "rain_sum_12h_mm": 4.4,
+      "rain_sum_24h_mm": 10.8,
+      "rain_sum_48h_mm": 10.899999999999999,
+      "rain_sum_72h_mm": 35.3,
+      "nearest_weather_hour_UTC": "2023-07-13 01:00:00",
+      "nearest_hour_rain_mm": 0.0,
+      "source": "NRSC/ISRO RISAT1A-MRS-SAR flood inundation map, parts of Delhi",
+      "map_id": "2023/FL/DL/04/13072023"
+    },
+    "quantitative_precision_recall_iou": "Not claimed from two raster map products without georeferenced vector polygons / dense negatives",
+    "objective2": "PARTIAL"
+  }
+}

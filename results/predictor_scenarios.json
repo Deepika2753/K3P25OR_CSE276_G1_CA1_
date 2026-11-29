@@ -1,0 +1,22 @@
+[
+ {
+  "name": "LOW (light shower)",
+  "prob": "0.0 %",
+  "level": "LOW"
+ },
+ {
+  "name": "MODERATE (building spell)",
+  "prob": "39.6 %",
+  "level": "MODERATE"
+ },
+ {
+  "name": "HIGH (heavy spell, wet soil)",
+  "prob": "57.8 %",
+  "level": "HIGH"
+ },
+ {
+  "name": "SEVERE (intense storm, wet soil)",
+  "prob": "90.4 %",
+  "level": "SEVERE"
+ }
+]
