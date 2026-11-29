@@ -4,6 +4,11 @@
 **Section:** K3P25OR · **Group:** G1  
 **Members:** Aditi (12510057, RK3P25ORB64) · Deepika (12519640, RK3P25ORB32)  
 **Source:** Smart India Hackathon 2026 · SIH26071 · Ministry of Earth Sciences (MoES)
+## Live Demo
+
+**Streamlit App:** [Open FloodGuard NW India](https://floodguard-nw-india.streamlit.app/)
+
+**GitHub Repository:** [View Source Code](https://github.com/Deepika2753/K3P25OR_CSE276_G1_CA1)
 
 ## Official problem statement
 “Warnings are issued for rainfall but not for where water will actually stand, so cities evacuate the wrong streets or none at all.”
