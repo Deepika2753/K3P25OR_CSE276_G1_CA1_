@@ -11,7 +11,7 @@
 **GitHub Repository / Source Code:** [View Source Code](https://github.com/Deepika2753/K3P25OR_CSE276_G1_CA1_)
 
 - **Project Presentation:** [View / Download PPT](presentation/FloodGuard_CSE276_G1_CA1_Slides.pptx)
-- **Project Report:** [View / Download Report](report/K3P25OR_CSE276_G1_CA1_Report.pdf)
+- 📄 [Project Report PDF](report/K3P25OR_CSE276_G1_CA1_Report.pdf)
 
 ## Official problem statement
 “Warnings are issued for rainfall but not for where water will actually stand, so cities evacuate the wrong streets or none at all.”
